@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture24.conjecture24",
+    "WrittenOnTheWallII.GraphConjecture25.conjecture25"
+  ],
+  "definition_names": [
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b",
+    "SimpleGraph.indepNeighborsCard",
+    "SimpleGraph.distEven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjectures 24 and 25: the 18-vertex counterexample"
+  description: >-
+    A Lean 4 proof of the Formal Conjectures statements conjecture24 and conjecture25 of Written
+    on the Wall II, both negations of Graffiti.pc lower bounds for b(G), the size of a largest
+    induced bipartite subgraph of a connected graph: b(G) ≥ λ(G) + ⌈min dist_even / 3⌉ (#24) and
+    b(G) ≥ 2⌈(1 + min dist_even) / 3⌉ (#25). The counterexample, due to DeLaViña, consists of two
+    copies of K₉ joined along two triples of vertices. It has b(G) ≤ 4 (each copy is a clique),
+    dist_even(v) ≥ 7 for every vertex (six vertices at distance exactly two) and λ(G) ≥ 2.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12"]
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc, Conjectures 24 and 25"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "WOWII-24-25"
+    type: "web conjecture list"
+    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj24"
+    relationship: "formalizes"
+    note: >-
+      Conjectures 24 and 25 (3 July 2003), both marked false. The entry for #24 describes the
+      counterexample used here (DeLaViña, May 2004); #25 refers to the same graph.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture24.lean and GraphConjecture25.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture24.lean"
+    relationship: "other"
+    note: >-
+      Source of the two Lean statements (GraphConjecture24.lean and GraphConjecture25.lean) and,
+      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph (Induced.lean, Independence.lean,
+      VertexDistance.lean), of the definitions largestInducedBipartiteSubgraphSize, b,
+      indepNeighborsCard and distEven, copied verbatim (Apache License 2.0). The statements carry
+      no proof there.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: both Formal Conjectures statements are proved as stated, with no sorry and only the
+    standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, nauty and a small C search
+        program. It chose the statements from a systematic comparison of unproved Formal
+        Conjectures statements with all Palomar entries and open Formal Conjectures pull requests,
+        took the counterexample from the archived WOWII page after an exhaustive search of small
+        graphs found none on at most 9 vertices, and wrote the proof, compiling it repeatedly.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to work autonomously on whichever registry entries it judged
+        best.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: "None. The theorems and definitions are copied verbatim from Formal Conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements and definitions were compared character by character with the Formal
+    Conjectures files at the commit above. No independent human mathematical review has been
+    performed.
+
+alignment:
+  namespace: "WrittenOnTheWallII"
+  statements:
+    - source: "WOWII Conjecture 24 (false)"
+      lean: "WrittenOnTheWallII.GraphConjecture24.conjecture24"
+      module: "Challenge"
+      status: "proved"
+      note: "The negation of the conjecture, as stated in Formal Conjectures."
+    - source: "WOWII Conjecture 25 (false)"
+      lean: "WrittenOnTheWallII.GraphConjecture25.conjecture25"
+      module: "Challenge"
+      status: "proved"
+      note: "The negation of the conjecture, as stated in Formal Conjectures."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statements and definitions; E. DeLaViña for the
+  counterexample; Palomar's starter template.
